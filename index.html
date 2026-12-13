@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sanika.02 — WISHERIA | Virtual Christmas Wish Tree</title>
+  <meta name="description" content="sanika.02 presents WISHERIA. Every ornament holds a wish. Every wish holds a little magic." />
+
+  <!-- Elegant Christmas Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Gentle Snowfall Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Ambient Background Glows & Delicate Botanical Accents -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--center"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <svg class="corner-flourish corner-flourish--tl" viewBox="0 0 180 180" fill="none">
+      <path d="M12 12C54 22 92 52 114 96M12 12C34 48 64 78 108 100" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <circle cx="90" cy="40" r="2.5" fill="currentColor" opacity="0.45" />
+      <circle cx="42" cy="86" r="2" fill="currentColor" opacity="0.4" />
+      <path d="M132 24L135 32L143 35L135 38L132 46L129 38L121 35L129 32Z" fill="currentColor" opacity="0.38" />
+    </svg>
+    <svg class="corner-flourish corner-flourish--tr" viewBox="0 0 180 180" fill="none">
+      <path d="M168 12C126 22 88 52 66 96M168 12C146 48 116 78 72 100" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <circle cx="90" cy="40" r="2.5" fill="currentColor" opacity="0.45" />
+      <circle cx="138" cy="86" r="2" fill="currentColor" opacity="0.4" />
+      <path d="M48 24L51 32L59 35L51 38L48 46L45 38L37 35L45 32Z" fill="currentColor" opacity="0.38" />
+    </svg>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-star-wrap">
+        <svg class="loading-star" viewBox="0 0 80 80" fill="none">
+          <defs>
+            <radialGradient id="loadStarGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFDF8" />
+              <stop offset="50%" stop-color="#ECCF94" />
+              <stop offset="100%" stop-color="#B89149" />
+            </radialGradient>
+          </defs>
+          <path d="M40 6L48.5 28.5L72 31L54 46.5L59 70L40 57.5L21 70L26 46.5L8 31L31.5 28.5Z" fill="url(#loadStarGrad)" />
+        </svg>
+      </div>
+      <p class="loading-brand">sanika.02</p>
+      <p class="loading-title">Lighting the Wisheria tree…</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#/" id="brand-home-link" class="brand-mark" aria-label="sanika.02 Wisheria Home">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-text">sanika.02</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Header navigation">
+        <span id="mode-indicator" class="mode-pill hidden" title="Running with local preview storage until Firebase keys are added">
+          Local Preview
+        </span>
+
+        <button id="music-toggle" type="button" class="pill-btn" aria-pressed="false">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span id="music-label">Music: Off</span>
+        </button>
+
+        <button id="nav-my-tree-btn" type="button" class="pill-btn pill-btn--gold hidden">
+          My Tree
+        </button>
+
+        <button id="nav-login-btn" type="button" class="pill-btn">
+          Owner Login
+        </button>
+
+        <button id="nav-logout-btn" type="button" class="pill-btn hidden">
+          Log Out
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- =========================================================
+         VIEW 1: HOMEPAGE
+         ========================================================= -->
+    <section id="view-home" class="view view--active" aria-labelledby="home-title">
+      <div class="hero-layout">
+        <div class="hero-header">
+          <p class="hero-presents">sanika.02 presents</p>
+          <h1 id="home-title" class="hero-title">WISHERIA</h1>
+          <p class="hero-tagline">Every ornament holds a wish. Every wish holds a little magic.</p>
+        </div>
+
+        <!-- Illustrated + Soft-3D Centerpiece Christmas Tree -->
+        <div class="hero-tree-showcase" aria-hidden="true">
+          <div class="tree-aura"></div>
+          <div id="hero-tree-artwork" class="tree-artwork"></div>
+        </div>
+
+        <div class="hero-footer">
+          <p class="hero-description">
+            Create your own Christmas tree, share it with your loved ones and let them fill it with beautiful wishes.
+          </p>
+
+          <div class="hero-cta-group">
+            <button id="btn-open-create" type="button" class="btn btn--primary">
+              CREATE YOUR TREE
+            </button>
+            <button id="btn-open-tree-modal" type="button" class="btn btn--secondary">
+              OPEN A TREE
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: CHRISTMAS TREE PAGE
+         ========================================================= -->
+    <section id="view-tree" class="view" aria-labelledby="tree-title">
+      <div class="tree-page-container">
+        <div class="tree-top-bar">
+          <button id="btn-back-home" type="button" class="text-link-btn">
+            ← Back to Home
+          </button>
+          <div id="access-badge" class="access-badge access-badge--visitor">
+            Visitor View • Wishes are private to the owner
+          </div>
+        </div>
+
+        <header class="tree-heading-block">
+          <p class="tree-experience-label">sanika.02 • WISHERIA</p>
+          <h2 id="tree-title" class="tree-name-heading">Christmas Tree</h2>
+          <p id="tree-subtitle" class="tree-owner-subtitle"></p>
+          <div class="wish-count-pill">
+            <span class="wish-count-dot" aria-hidden="true">✦</span>
+            <span id="wish-counter">0 Wishes Received</span>
+          </div>
+        </header>
+
+        <!-- Main Interactive Christmas Tree Stage -->
+        <div class="tree-stage-wrapper">
+          <div class="tree-stage" id="tree-stage">
+            <div class="tree-aura tree-aura--stage" aria-hidden="true"></div>
+
+            <!-- Base Illustrated + Soft-3D Tree SVG injected cleanly by script.js -->
+            <div id="interactive-tree-artwork" class="tree-artwork tree-artwork--interactive"></div>
+
+            <!-- Dynamic Ornaments Overlay -->
+            <div id="ornaments-layer" class="ornaments-layer" aria-label="Christmas wish ornaments"></div>
+
+            <!-- Empty Tree Prompt -->
+            <div id="empty-tree-note" class="empty-tree-note hidden">
+              <p>This tree is waiting for its very first wish.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Button Below Tree -->
+        <div class="tree-primary-action">
+          <button id="btn-hang-wish" type="button" class="btn btn--primary btn--large">
+            HANG YOUR WISH 🎁
+          </button>
+          <p class="tree-hint" id="tree-interaction-hint">
+            Click any ornament on the tree to see who sent it.
+          </p>
+        </div>
+
+        <!-- Share Your Christmas Magic Card -->
+        <section class="share-card" aria-labelledby="share-heading">
+          <p class="share-eyebrow">Invite Friends &amp; Family</p>
+          <h3 id="share-heading" class="share-title">SHARE YOUR CHRISTMAS MAGIC</h3>
+          <p class="share-desc">
+            Send this link to the people you love so they can hang a Christmas wish on this tree.
+          </p>
+
+          <div class="share-link-box">
+            <span id="share-link-display" class="share-link-text">sanika.02/tree/...</span>
+          </div>
+
+          <div class="share-buttons">
+            <button id="btn-copy-link" type="button" class="btn btn--secondary">
+              COPY LINK
+            </button>
+            <button id="btn-whatsapp-share" type="button" class="btn btn--burgundy">
+              WHATSAPP SHARE
+            </button>
+          </div>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="site-footer">
+    <p>
+      <strong>sanika.02</strong> • <span>WISHERIA</span> — Made with warmth and winter magic
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       MODAL 1: CREATE YOUR OWN CHRISTMAS TREE
+       ========================================================= -->
+  <div id="modal-create-tree" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="modal-create-tree" aria-label="Close modal">&times;</button>
+      <p class="modal-eyebrow">sanika.02 • WISHERIA</p>
+      <h2 id="create-modal-title" class="modal-title">Create Your Christmas Tree</h2>
+      <p class="modal-subtitle">
+        Set up your personal tree and create your owner account so only you can read the secret wishes.
+      </p>
+
+      <form id="form-create-tree" class="modal-form" novalidate>
+        <div class="form-field">
+          <label for="create-owner-name">Owner's Name</label>
+          <input id="create-owner-name" type="text" maxlength="50" placeholder="e.g., Sanika" required />
+        </div>
+
+        <div class="form-field">
+          <label for="create-tree-name">Tree Name</label>
+          <input id="create-tree-name" type="text" maxlength="80" placeholder="e.g., Sanika's Christmas Tree" required />
+        </div>
+
+        <div class="form-field">
+          <label for="create-email">Email Address</label>
+          <input id="create-email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-field">
+          <label for="create-password">Password</label>
+          <input id="create-password" type="password" minlength="6" placeholder="At least 6 characters" required />
+        </div>
+
+        <p id="create-error" class="form-error hidden" role="alert"></p>
+
+        <button id="btn-submit-create" type="submit" class="btn btn--primary btn--full">
+          CREATE MY TREE
+        </button>
+
+        <p class="modal-switch-text">
+          Already have a tree?
+          <button type="button" id="switch-to-login" class="inline-link">Log in here</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: OPEN A TREE & OWNER LOGIN
+       ========================================================= -->
+  <div id="modal-open-tree" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="open-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="modal-open-tree" aria-label="Close modal">&times;</button>
+      <p class="modal-eyebrow">sanika.02 • WISHERIA</p>
+      <h2 id="open-modal-title" class="modal-title">Open a Christmas Tree</h2>
+
+      <!-- Tabs -->
+      <div class="modal-tabs" role="tablist">
+        <button id="tab-visit-tree" type="button" class="modal-tab modal-tab--active" role="tab" aria-selected="true">
+          Visit by Link or ID
+        </button>
+        <button id="tab-owner-login" type="button" class="modal-tab" role="tab" aria-selected="false">
+          Owner Login
+        </button>
+      </div>
+
+      <!-- Panel A: Visit a Tree -->
+      <form id="form-visit-tree" class="modal-form" novalidate>
+        <p class="modal-subtitle">
+          Paste the tree sharing link or Tree ID sent by your friend or family member.
+        </p>
+        <div class="form-field">
+          <label for="visit-tree-input">Tree Link or Tree ID</label>
+          <input id="visit-tree-input" type="text" placeholder="e.g., sanika.02/tree/sanika-84a2 or sanika-84a2" required />
+        </div>
+        <p id="visit-error" class="form-error hidden" role="alert"></p>
+        <button id="btn-submit-visit" type="submit" class="btn btn--primary btn--full">
+          OPEN CHRISTMAS TREE
+        </button>
+      </form>
+
+      <!-- Panel B: Owner Login -->
+      <form id="form-owner-login" class="modal-form hidden" novalidate>
+        <p class="modal-subtitle">
+          Log in with your email and password to open your tree and read your private Christmas wishes.
+        </p>
+        <div class="form-field">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" required />
+        </div>
+        <p id="login-error" class="form-error hidden" role="alert"></p>
+        <button id="btn-submit-login" type="submit" class="btn btn--primary btn--full">
+          LOG IN TO MY TREE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: HANG YOUR WISH
+       ========================================================= -->
+  <div id="modal-hang-wish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hang-modal-title">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close" data-close-modal="modal-hang-wish" aria-label="Close modal">&times;</button>
+
+      <!-- Form State -->
+      <div id="hang-wish-form-view">
+        <p class="modal-eyebrow">Add a Decoration</p>
+        <h2 id="hang-modal-title" class="modal-title">Hang Your Christmas Wish</h2>
+
+        <form id="form-hang-wish" class="modal-form" novalidate>
+          <div class="wish-form-grid">
+            <div class="wish-form-inputs">
+              <div class="form-field">
+                <label for="wish-name">Your Name</label>
+                <input id="wish-name" type="text" maxlength="40" placeholder="Enter your name" required />
+              </div>
+
+              <label class="checkbox-row" for="wish-secret">
+                <input id="wish-secret" type="checkbox" />
+                <span>Send as Secret Wisher</span>
+              </label>
+
+              <div class="form-field">
+                <label for="wish-message">Your Christmas Wish or Message</label>
+                <textarea id="wish-message" rows="4" maxlength="600" placeholder="Write a warm wish for the tree owner..." required></textarea>
+                <span id="wish-char-count" class="char-counter">0 / 600</span>
+              </div>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="ornament-preview-panel">
+              <span class="preview-label">Decoration Preview</span>
+              <div id="ornament-preview-stage" class="ornament-preview-stage"></div>
+              <span id="ornament-preview-name" class="ornament-preview-tag">Your Name</span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Choose Your Christmas Decoration</label>
+            <div id="ornament-picker" class="ornament-picker" role="radiogroup" aria-label="Christmas decorations">
+              <!-- Ornament choices populated cleanly by script.js -->
+            </div>
+          </div>
+
+          <p id="hang-error" class="form-error hidden" role="alert"></p>
+
+          <button id="btn-submit-wish" type="submit" class="btn btn--primary btn--full">
+            SEND MY WISH
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="hang-wish-success-view" class="wish-success-view hidden">
+        <div class="success-sparkles" aria-hidden="true">✦ ✧ ✦</div>
+        <div id="success-ornament-display" class="success-ornament-display"></div>
+        <h3 class="success-title">Your wish has found its place on the Christmas tree!</h3>
+        <p class="success-subtitle">
+          Added as <strong id="success-wisher-label"></strong>. Only the tree owner can read your private message.
+        </p>
+        <button id="btn-close-success" type="button" class="btn btn--primary">
+          ADMIRE ON THE TREE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: VIEW ORNAMENT / READ PRIVATE WISH
+       ========================================================= -->
+  <div id="modal-view-wish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="view-wish-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="modal-view-wish" aria-label="Close modal">&times;</button>
+
+      <div class="view-wish-ornament" id="view-wish-ornament"></div>
+
+      <p class="modal-eyebrow" id="view-wish-eyebrow">Christmas Ornament</p>
+      <h2 id="view-wish-title" class="modal-title">From Friend</h2>
+
+      <!-- Visitor Sealed View -->
+      <div id="view-wish-locked" class="locked-wish-box hidden">
+        <div class="locked-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="9" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+        </div>
+        <p class="locked-message">
+          This Christmas wish is a little secret. Only the tree owner can read it! ❤️
+        </p>
+      </div>
+
+      <!-- Owner Private Wish View -->
+      <div id="view-wish-owner" class="owner-wish-box hidden">
+        <div id="owner-wish-loading" class="owner-wish-loading hidden">Opening secret wish…</div>
+        <blockquote id="owner-wish-text" class="owner-wish-text"></blockquote>
+        <p id="owner-wish-date" class="owner-wish-date"></p>
+
+        <div class="owner-wish-actions">
+          <button id="btn-delete-wish" type="button" class="btn btn--danger-outline">
+            Delete Wish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Configuration (User pastes their project config here) -->
+  <script src="firebase-config.js"></script>
+  <!-- Main Application Script (ES Module for clean Firebase v10 SDK imports + local fallback) -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
